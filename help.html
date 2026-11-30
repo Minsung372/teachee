@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>help</title>
+<title>iamyourhero</title>
 <style>
 body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#fafafa;color:#222;line-height:1.6}
 main{max-width:760px;margin:0 auto;padding:24px 16px}
@@ -156,56 +156,30 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 <nav class="st-nav" data-studio="nav">
   <div class="st-nav-in">
     <a class="st-nav-a" href="index.html">홈</a>
-    <a class="st-nav-a is-on" href="help.html">질문 &amp; 건의함</a>
-    <a class="st-nav-a" href="iamyourhero.html">풀이 기록방</a>
+    <a class="st-nav-a" href="help.html">질문 &amp; 건의함</a>
+    <a class="st-nav-a is-on" href="iamyourhero.html">풀이 기록방</a>
   </div>
 </nav>
 
 <main>
+  <h1 class="st-h">당신의 수학 실력을 보여주세요!</h1>
   
-  <section class="st-sec st-faq">
-    <h2 class="st-h">자주 묻는 질문</h2>
-    <details class="st-acc">
-      <summary>질문 가능한 수학 개념 범위가 정해져 있는건가요?</summary>
-      <p class="st-p">아니요. 안 풀리는 문제, 모르겠는 개념은 다 오케이 입니다.</p>
-    </details>
-    <details class="st-acc">
-      <summary>수학 말고 다른 과목 물어봐도 되나요?</summary>
-      <p class="st-p">가능은 합니다만.. 답장이 없을 수 있어요.</p>
-    </details>
-    <details class="st-acc">
-      <summary>제가 풀어서 올린 문제가 틀리면 어떡하죠??</summary>
-      <p class="st-p">숨은 고수분들이 다 수정해 주실겁니다.</p>
-    </details>
+  <form class="st-sec st-dform" data-st="dform" data-tab="내 데이터" data-api="https://script.google.com/macros/s/AKfycbykonX2cTW_nLiRlOmd_6eVZdrmAlKpPTGjUYIAFqQ5tJgToZHZ6kZOpY78shhIsInK/exec">
+    <h2 class="st-h">풀이 기록하기</h2>
+    <label class="st-fl"><span>수학 문제</span><input name="이름" required="" type="text" maxlength="100"></label>
+    <label class="st-fl"><span>풀이 or 설명</span><textarea name="내용" required="" maxlength="500"></textarea></label>
+    <button class="st-btn st-sub" type="submit">저장하기</button>
+    <p class="st-fmsg" aria-live="polite"></p>
+  </form>
+  <section class="st-sec st-dlist" data-st="dlist" data-tab="내 데이터" data-api="https://script.google.com/macros/s/AKfycbykonX2cTW_nLiRlOmd_6eVZdrmAlKpPTGjUYIAFqQ5tJgToZHZ6kZOpY78shhIsInK/exec" data-show="이름,내용,createdAt" data-view="card" data-sort="createdAt" data-desc="1" data-limit="20">
+    <div class="st-dl-top">
+      <h2 class="st-h">기록 목록</h2>
+      <button class="st-dl-rf" type="button">↻ 새로고침</button>
+    </div>
+    <div class="st-dl-out" aria-live="polite"></div>
   </section>
-  
-  <div class="st-dset">
-    <form class="st-sec st-dform" data-st="dform" data-tab="건의함" data-api="https://script.google.com/macros/s/AKfycbykonX2cTW_nLiRlOmd_6eVZdrmAlKpPTGjUYIAFqQ5tJgToZHZ6kZOpY78shhIsInK/exec">
-      <h2 class="st-h">건의 남기기</h2>
-      <div class="st-fl" role="radiogroup" aria-label="분류" data-kind="chips">
-        <span>분류</span>
-        <div class="st-rg">
-          <label><input type="radio" name="분류" value="편의" required=""><span>편의</span></label>
-          <label><input type="radio" name="분류" value="잘못된 정보" required=""><span>잘못된 정보</span></label>
-          <label><input type="radio" name="분류" value="기타" required=""><span>기타</span></label>
-        </div>
-      </div>
-      <label class="st-fl"><span>내용</span><textarea name="내용" required="" maxlength="500"></textarea></label>
-      <label class="st-fl"></label>
-      <button class="st-btn st-sub" type="submit">저장하기</button>
-      <p class="st-fmsg" aria-live="polite"></p>
-    </form>
-    <section class="st-sec st-dlist" data-st="dlist" data-tab="건의함" data-api="https://script.google.com/macros/s/AKfycbykonX2cTW_nLiRlOmd_6eVZdrmAlKpPTGjUYIAFqQ5tJgToZHZ6kZOpY78shhIsInK/exec" data-show="분류,내용,createdAt" data-view="card" data-sort="createdAt" data-desc="1" data-limit="20">
-      <div class="st-dl-top">
-        <h2 class="st-h">건의 목록</h2>
-        <button class="st-dl-rf" type="button">↻ 새로고침</button>
-      </div>
-      <div class="st-dl-out" aria-live="polite"></div>
-    </section>
-    
-  </div>
-  
 </main>
+
 
 <script data-studio="js">
 (function () {
